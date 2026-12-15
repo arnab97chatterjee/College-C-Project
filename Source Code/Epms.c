@@ -61,8 +61,8 @@ struct PayrollRules {
 
 struct Employee employees[MAX_EMPLOYEES];
 struct User users[MAX_USERS];
-struct Attendance attendance[MAX_ATTENDANCE];
-struct Payroll payroll[MAX_PAYROLL];
+struct Attendance attendances[MAX_ATTENDANCE];
+struct Payroll payrolls[MAX_PAYROLL];
 
 int employeeCount = 0;
 int userCount = 0;
@@ -180,9 +180,9 @@ int adminLogin(void){
     scanf("%s", password);
 
 
-    if(strcmp(username, "Arnab") == 0 && strcmp(password, "arnab123") == 0 ){
+    if(strcmp(username, "admin") == 0 && strcmp(password, "admin123") == 0 ){
         printf("Admin Logging in .......\n");
-        printf("ACCESS GRANTED");
+        printf("ACCESS GRANTED\n");
         return 1;
 
     }else{
@@ -256,56 +256,268 @@ void adminMenu(void){
 
 
 
+void loadAll(void) { 
+    FILE *fp;
+    int tempCount = 0;
+
+
+
+    fp = fopen(EMP_FILE, "rb");
+    if (fp == NULL) {
+        employeeCount =0;
+    }
+    else{
+        if (fread(&tempCount, sizeof(int), 1, fp) == 1) {
+            if (tempCount >= 0 && tempCount <= MAX_EMPLOYEES) {
+                employeeCount = fread(employees, sizeof(struct Employee), tempCount, fp);
+            } else {
+                employeeCount = 0;
+            }
+        } else {
+            employeeCount = 0;
+        }
+        fclose(fp);
+    }
+
+
+
+
+    fp = fopen(USER_FILE, "rb");
+    if (fp == NULL) {
+        userCount = 0;
+    }
+    else{
+        if (fread(&tempCount, sizeof(int), 1, fp) == 1) {
+            if (tempCount >= 0 && tempCount <= MAX_USERS) {
+                userCount = fread(users, sizeof(struct User), tempCount, fp);
+            } else {
+                userCount = 0;
+            }
+        } else {
+            userCount = 0;
+        }
+        fclose(fp);
+    }
+
+
+
+
+    fp = fopen(ATT_FILE, "rb");
+    if (fp == NULL) {
+        attendanceCount = 0;
+    }
+    else{
+        if (fread(&tempCount, sizeof(int), 1, fp) == 1) {
+            if (tempCount >= 0 && tempCount <= MAX_ATTENDANCE) {
+                attendanceCount = fread(attendances, sizeof(struct Attendance), tempCount, fp);
+            } else {
+                attendanceCount = 0;
+            }
+        } else {
+            attendanceCount = 0;
+        }
+        fclose(fp);
+    }
 
 
 
 
 
+    fp = fopen(PAY_FILE, "rb");
+    if (fp == NULL) {
+        payrollCount = 0;
+    }
+    else{
+        if (fread(&tempCount, sizeof(int), 1, fp) == 1) {
+            if (tempCount >= 0 && tempCount <= MAX_PAYROLL) {
+                payrollCount = fread(payrolls, sizeof(struct Payroll), tempCount, fp);
+            } else {
+                payrollCount = 0;
+            }
+        } else {
+            payrollCount = 0;
+        }
+        fclose(fp);
+    }
 
 
+    struct PayrollRules rules;
+    fp = fopen(SETTINGS_FILE, "rb");
+    if(fp != NULL){
+        
+        if(fread(&rules, sizeof(struct PayrollRules), 1, fp) == 1){
+            hraPercent = rules.hraPercent;
+            daPercent = rules.daPercent;
+            fixedDeduction = rules.fixedDeduction;
+        }
+        fclose(fp);
+    }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//! PLACE HOLDERS, WILL DELETE LATER
-// === PLACEHOLDER STUBS (DELETE THESE AS YOU WRITE THE REAL CODE) ===
-
-void loadAll(void) { printf("Coming soon...\n"); }
-void saveAll(void) { printf("Coming soon...\n"); }
-void userRegistration(void) { printf("Coming soon...\n"); }
-
-int userLogin(void) { 
-    printf("Coming soon...\n"); 
-    return -1; // -1 means login failed
 }
 
+
+
+
+void saveAll(void) { 
+    FILE *fp;
+    fp = fopen(EMP_FILE , "wb");
+    if(fp == NULL){
+        printf("ERROR : Could not save employees.dat\n");
+    } 
+    else{
+        fwrite(&employeeCount, sizeof(int),1,fp);
+        if(employeeCount>0){
+           int written = fwrite(employees, sizeof(struct Employee),employeeCount,fp);
+           if(written != employeeCount){
+            printf("Warning!!! only %d of %d employees were saved. \n", written , employeeCount);
+           }
+        }
+        fclose(fp);
+    } 
+
+
+
+    fp = fopen(USER_FILE , "wb");
+    if(fp == NULL){
+        printf("ERROR : Could not save users.dat\n");
+    }
+    else{
+        fwrite(&userCount,sizeof(int),1,fp);
+        if (userCount>0)
+        {
+            int written = fwrite(users, sizeof(struct User),userCount , fp);
+            if (written != userCount){
+                printf("Warning!!! only %d of %d users were saved. \n", written , userCount);
+            }
+        }
+        fclose(fp);
+    }
+
+
+
+
+
+        fp = fopen(ATT_FILE, "wb");
+    if (fp == NULL) {
+        printf("Error: Could not save attendance.dat\n");
+    } else {
+        fwrite(&attendanceCount, sizeof(int), 1, fp);
+        if (attendanceCount > 0) {
+            if (fwrite(attendances, sizeof(struct Attendance), attendanceCount, fp) != (size_t)attendanceCount) {
+                printf("Warning: Could not write all attendance records.\n");
+            }
+        }
+        fclose(fp);
+    }
+
+
+
+
+        fp = fopen(PAY_FILE, "wb");
+    if (fp == NULL) {
+        printf("Error: Could not save payroll.dat\n");
+    } else {
+        fwrite(&payrollCount, sizeof(int), 1, fp);
+        if (payrollCount > 0) {
+            if (fwrite(payrolls, sizeof(struct Payroll), payrollCount, fp) != (size_t)payrollCount) {
+                printf("Warning: Could not write all payroll records.\n");
+            }
+        }
+        fclose(fp);
+    }
+
+
+
+    struct PayrollRules rules;
+    rules.hraPercent = hraPercent;
+    rules.daPercent = daPercent;
+    rules.fixedDeduction = fixedDeduction;
+    fp = fopen(SETTINGS_FILE , "wb");
+    if(fp == NULL){
+        printf("ERROR : Could not save settings.dat\n");
+    }else{
+        if(fwrite(&rules,sizeof(struct PayrollRules),1,fp) != 1){
+            printf("WARNING : could not save payroll rules.\n");
+        }
+    
+        fclose(fp);
+    }
+
+}
+
+
+
+
+
+
+
+void userRegistration(void) { printf("Coming soon...\n"); }
+
+
+
+int userLogin(void) {
+
+printf("Coming soon...\n");
+
+return -1; // -1 means login failed
+
+}
+
+
+
 void userMenu(int employeeId) { printf("Coming soon...\n"); }
+
 void viewOwnAttendance(int employeeId) { printf("Coming soon...\n"); }
+
 void addEmployee(void) { printf("Coming soon...\n"); }
+
 void viewEmployees(void) { printf("Coming soon...\n"); }
+
 void searchEmployee(void) { printf("Coming soon...\n"); }
+
 void updateEmployee(void) { printf("Coming soon...\n"); }
+
 void deleteEmployee(void) { printf("Coming soon...\n"); }
+
 void recordAttendance(void) { printf("Coming soon...\n"); }
+
 void calculatePayroll(void) { printf("Coming soon...\n"); }
+
 void generateReports(void) { printf("Coming soon...\n"); }
+
 void configurePayrollRules(void) { printf("Coming soon...\n"); }
+
 void viewOwnProfile(int employeeId) { printf("Coming soon...\n"); }
+
 void viewPayslip(int employeeId) { printf("Coming soon...\n"); }
+
 void viewSalaryHistory(int employeeId) { printf("Coming soon...\n"); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
