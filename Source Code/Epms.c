@@ -448,6 +448,264 @@ void saveAll(void) {
 
 
 
+void addEmployee(void) {
+    struct Employee temp;
+    int i;
+    int deptChoice;
+
+    if (employeeCount >= MAX_EMPLOYEES) {
+        printf("Error: Employee list is full!\n");
+        return;
+    }
+
+    printf("\n=== ADD NEW EMPLOYEE ===\n");
+    printf("Enter Employee ID: ");
+    scanf("%d", &temp.employeeId);
+
+    if (temp.employeeId <= 0) {
+        printf("Error: Employee ID must be a positive number!\n");
+        return;
+    }
+
+    for (i = 0; i < employeeCount; i++) {
+        if (employees[i].employeeId == temp.employeeId) {
+            printf("Error: Employee ID %d already exists!\n", temp.employeeId);
+            return;
+        }
+    }
+
+    printf("Enter Name (Name_Surname): ");
+    scanf("%49s", temp.name);
+
+    printf("Enter Designation (single word, e.g., Developer): ");
+    scanf("%29s", temp.designation);
+
+    printf("Select Department:\n");
+    printf("1. HR\n");
+    printf("2. IT\n");
+    printf("3. Accounts\n");
+    printf("Enter choice: ");
+    scanf("%d", &deptChoice);
+
+    switch (deptChoice) {
+        case 1:
+            strcpy(temp.department, "HR");
+            break;
+        case 2:
+            strcpy(temp.department, "IT");
+            break;
+        case 3:
+            strcpy(temp.department, "Accounts");
+            break;
+        default:
+            printf("Error: Invalid department choice! Employee not added.\n");
+            return;
+    }
+
+    printf("Enter Monthly Basic Salary: ");
+    scanf("%f", &temp.basicSalary);
+
+    if (temp.basicSalary <= 0) {
+        printf("Error: Basic salary must be greater than 0!\n");
+        return;
+    }
+
+    temp.active = 1;
+    employees[employeeCount] = temp;
+    employeeCount++;
+
+    saveAll();
+    printf("Employee %s (ID: %d) added successfully!\n", temp.name, temp.employeeId);
+}
+
+void viewEmployees(void) {
+    int i;
+    int activeFound = 0;
+
+    if (employeeCount == 0) {
+        printf("\nNo employee records found.\n");
+        return;
+    }
+
+    printf("\n================ ACTIVE EMPLOYEE LIST ================\n");
+    for (i = 0; i < employeeCount; i++) {
+        if (employees[i].active == 1) {
+            printf("ID: %d | Name: %s | Desig: %s | Dept: %s | Basic: %.2f\n",
+                   employees[i].employeeId,
+                   employees[i].name,
+                   employees[i].designation,
+                   employees[i].department,
+                   employees[i].basicSalary);
+            activeFound++;
+        }
+    }
+
+    if (activeFound == 0) {
+        printf("No active employees to display.\n");
+    }
+    printf("========o========\n");
+}
+
+void searchEmployee(void) {
+    int searchId;
+    int i;
+    int found = 0;
+
+    if (employeeCount == 0) {
+        printf("\nNo employee records found.\n");
+        return;
+    }
+
+    printf("\nEnter Employee ID to search: ");
+    scanf("%d", &searchId);
+
+    for (i = 0; i < employeeCount; i++) {
+        if (employees[i].employeeId == searchId && employees[i].active == 1) {
+            printf("\n=== EMPLOYEE DETAILS ===\n");
+            printf("Employee ID   : %d\n", employees[i].employeeId);
+            printf("Name          : %s\n", employees[i].name);
+            printf("Designation   : %s\n", employees[i].designation);
+            printf("Department    : %s\n", employees[i].department);
+            printf("Basic Salary  : %.2f\n", employees[i].basicSalary);
+            printf("Status        : Active\n");
+            found = 1;
+            break;
+        }
+    }
+
+    if (found == 0) {
+        printf("Active employee with ID %d not found.\n", searchId);
+    }
+}
+
+void updateEmployee(void) {
+    int searchId;
+    int i;
+    int idx = -1;
+    int choice;
+    int deptChoice;
+    float newSalary;
+    int updated = 0;
+
+    if (employeeCount == 0) {
+        printf("\nNo employee records found.\n");
+        return;
+    }
+
+    printf("\nEnter Employee ID to update: ");
+    scanf("%d", &searchId);
+
+    for (i = 0; i < employeeCount; i++) {
+        if (employees[i].employeeId == searchId && employees[i].active == 1) {
+            idx = i;
+            break;
+        }
+    }
+
+    if (idx == -1) {
+        printf("Active employee with ID %d not found.\n", searchId);
+        return;
+    }
+
+    printf("\nUpdating Employee: %s (ID: %d)\n", employees[idx].name, employees[idx].employeeId);
+    printf("1. Update Name\n");
+    printf("2. Update Designation\n");
+    printf("3. Update Department\n");
+    printf("4. Update Basic Salary\n");
+    printf("5. Cancel\n");
+    printf("Enter choice: ");
+    scanf("%d", &choice);
+
+    switch (choice) {
+        case 1:
+            printf("Enter new Name (single word): ");
+            scanf("%49s", employees[idx].name);
+            updated = 1;
+            break;
+        case 2:
+            printf("Enter new Designation (single word): ");
+            scanf("%29s", employees[idx].designation);
+            updated = 1;
+            break;
+        case 3:
+            printf("Select new Department (1. HR, 2. IT, 3. Accounts): ");
+            scanf("%d", &deptChoice);
+            if (deptChoice == 1) {
+                strcpy(employees[idx].department, "HR");
+                updated = 1;
+            } else if (deptChoice == 2) {
+                strcpy(employees[idx].department, "IT");
+                updated = 1;
+            } else if (deptChoice == 3) {
+                strcpy(employees[idx].department, "Accounts");
+                updated = 1;
+            } else {
+                printf("Invalid department choice! Update cancelled.\n");
+            }
+            break;
+        case 4:
+            printf("Enter new Monthly Basic Salary: ");
+            scanf("%f", &newSalary);
+            if (newSalary > 0) {
+                employees[idx].basicSalary = newSalary;
+                updated = 1;
+            } else {
+                printf("Error: Salary must be greater than 0! Update cancelled.\n");
+            }
+            break;
+        case 5:
+            printf("Update cancelled.\n");
+            break;
+        default:
+            printf("Invalid choice!\n");
+            break;
+    }
+
+    if (updated == 1) {
+        saveAll();
+        printf("Employee ID %d updated successfully!\n", searchId);
+    }
+}
+
+void deleteEmployee(void) {
+    int searchId;
+    int i;
+    int idx = -1;
+    int confirm;
+
+    if (employeeCount == 0) {
+        printf("\nNo employee records found.\n");
+        return;
+    }
+
+    printf("\nEnter Employee ID to delete: ");
+    scanf("%d", &searchId);
+
+    for (i = 0; i < employeeCount; i++) {
+        if (employees[i].employeeId == searchId && employees[i].active == 1) {
+            idx = i;
+            break;
+        }
+    }
+
+    if (idx == -1) {
+        printf("Active employee with ID %d not found.\n", searchId);
+        return;
+    }
+
+    printf("Are you sure you want to delete %s (ID: %d)? (1 = Yes, 0 = No): ",
+           employees[idx].name, employees[idx].employeeId);
+    scanf("%d", &confirm);
+
+    if (confirm == 1) {
+        employees[idx].active = 0;
+        saveAll();
+        printf("Employee ID %d marked as inactive (deleted).\n", searchId);
+    } else {
+        printf("Deletion cancelled.\n");
+    }
+}
+
 
 
 
@@ -460,25 +718,18 @@ int userLogin(void) {
 
 printf("Coming soon...\n");
 
-return -1; // -1 means login failed
+return -1; 
 
 }
-
 
 
 void userMenu(int employeeId) { printf("Coming soon...\n"); }
 
 void viewOwnAttendance(int employeeId) { printf("Coming soon...\n"); }
 
-void addEmployee(void) { printf("Coming soon...\n"); }
 
-void viewEmployees(void) { printf("Coming soon...\n"); }
 
-void searchEmployee(void) { printf("Coming soon...\n"); }
 
-void updateEmployee(void) { printf("Coming soon...\n"); }
-
-void deleteEmployee(void) { printf("Coming soon...\n"); }
 
 void recordAttendance(void) { printf("Coming soon...\n"); }
 
