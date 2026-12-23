@@ -126,12 +126,15 @@ void mainMenu(void) {
     int loggedInId = -1;
     while (choice != 4)
     {
-        printf("\n ===Payroll Management System===\n");
-        printf("\n ~~~~~MAIN MENU~~~~~ \n");
-        printf("1. Admin Login\n");
-        printf("2. User Registration\n");
-        printf("3. User Login\n");
-        printf("4. Exit\n");
+        printf("\n+--------------------------------------+\n");
+        printf("|    EMPLOYEE PAYROLL MANAGEMENT       |\n");
+        printf("|             SYSTEM                   |\n");
+        printf("+--------------------------------------+\n");
+        printf("|  1. Admin Login                      |\n");
+        printf("|  2. User Registration                |\n");
+        printf("|  3. User Login                       |\n");
+        printf("|  4. Exit                             |\n");
+        printf("+--------------------------------------+\n");
         printf("Enter choice: ");
         scanf("%d", &choice);
 
@@ -198,19 +201,21 @@ void adminMenu(void){
     int choice = 0;
 
     while(choice !=10){
-        printf("\n=== ADMIN DASHBOARD ===\n");
-        printf("1. Add Employee\n");
-        printf("2. View Employees\n");
-        printf("3. Search Employee\n");
-        printf("4. Update Employee\n");
-        printf("5. Delete Employee\n");
-        printf("6. Record Attendance\n");
-        printf("7. Calculate Payroll\n");
-        printf("8. Generate Reports\n");
-        printf("9. Configure Payroll Rules\n");
-        printf("10. Logout\n");
+        printf("\n+--------------------------------------+\n");
+        printf("|            ADMIN DASHBOARD           |\n");
+        printf("+--------------------------------------+\n");
+        printf("|  1. Add Employee                     |\n");
+        printf("|  2. View Employees                   |\n");
+        printf("|  3. Search Employee                  |\n");
+        printf("|  4. Update Employee                  |\n");
+        printf("|  5. Delete Employee                  |\n");
+        printf("|  6. Record Attendance                |\n");
+        printf("|  7. Calculate Payroll                |\n");
+        printf("|  8. Generate Reports                 |\n");
+        printf("|  9. Configure Payroll Rules          |\n");
+        printf("| 10. Logout                           |\n");
+        printf("+--------------------------------------+\n");
         printf("Enter choice: ");
-        
         scanf("%d", &choice);
 
         switch (choice) {
@@ -527,15 +532,17 @@ void viewEmployees(void) {
         return;
     }
 
-    printf("\n================ ACTIVE EMPLOYEE LIST ================\n");
+    printf("\n+--------------------------------------+\n");
+    printf("|          ACTIVE EMPLOYEE LIST        |\n");
+    printf("+--------------------------------------+\n");
     for (i = 0; i < employeeCount; i++) {
         if (employees[i].active == 1) {
-            printf("ID: %d | Name: %s | Desig: %s | Dept: %s | Basic: %.2f\n",
-                   employees[i].employeeId,
-                   employees[i].name,
-                   employees[i].designation,
-                   employees[i].department,
-                   employees[i].basicSalary);
+            printf("|  Employee ID : %-21d |\n", employees[i].employeeId);
+            printf("|  Name        : %-21s |\n", employees[i].name);
+            printf("|  Designation : %-21s |\n", employees[i].designation);
+            printf("|  Department  : %-21s |\n", employees[i].department);
+            printf("|  Salary      : %-21.2f |\n", employees[i].basicSalary);
+            printf("+--------------------------------------+\n");
             activeFound++;
         }
     }
@@ -543,7 +550,7 @@ void viewEmployees(void) {
     if (activeFound == 0) {
         printf("No active employees to display.\n");
     }
-    printf("========o========\n");
+  
 }
 
 void searchEmployee(void) {
