@@ -7,15 +7,14 @@
 #define MAX_ATTENDANCE 1200
 #define MAX_PAYROLL 1200
 
-#define EMP_FILE "employees.dat"  
+#define EMP_FILE "employees.dat"
 #define USER_FILE "users.dat"
 #define ATT_FILE "attendance.dat"
 #define PAY_FILE "payroll.dat"
 #define SETTINGS_FILE "settings.dat"
 
-
-
-struct Employee {
+struct Employee
+{
     int employeeId;
     char name[50];
     char designation[30];
@@ -24,20 +23,22 @@ struct Employee {
     int active;
 };
 
-struct User {
+struct User
+{
     int employeeId;
     char password[30];
-    
 };
 
-struct Attendance {
+struct Attendance
+{
     int employeeId;
     int month;
     int year;
     int daysPresent;
 };
 
-struct Payroll {
+struct Payroll
+{
     int employeeId;
     int month;
     int year;
@@ -49,15 +50,12 @@ struct Payroll {
     float netSalary;
 };
 
-struct PayrollRules {
+struct PayrollRules
+{
     float hraPercent;
     float daPercent;
     float fixedDeduction;
 };
-
-
-
-
 
 struct Employee employees[MAX_EMPLOYEES];
 struct User users[MAX_USERS];
@@ -69,59 +67,46 @@ int userCount = 0;
 int attendanceCount = 0;
 int payrollCount = 0;
 
-
 float hraPercent = 10.0;
 float daPercent = 5.0;
 float fixedDeduction = 200.0;
 
-
-
-
-void mainMenu(void); //done
-int adminLogin(void); //done
+void mainMenu(void);
+int adminLogin(void);
 void userRegistration(void);
 int userLogin(void);
-void adminMenu(void); //done
+void adminMenu(void);
 void userMenu(int employeeId);
 void viewOwnAttendance(int employeeId);
-void loadAll(void); //done
-void saveAll(void); //done
+void loadAll(void);
+void saveAll(void);
 
-
-void addEmployee(void); //done
-void viewEmployees(void);  //done
-void searchEmployee(void); //done
-void updateEmployee(void); //done
-void deleteEmployee(void); //done
-void recordAttendance(void); //done
-void calculatePayroll(void); //done
-void generateReports(void); //done
-void configurePayrollRules(void); //done
-
+void addEmployee(void);
+void viewEmployees(void);
+void searchEmployee(void);
+void updateEmployee(void);
+void deleteEmployee(void);
+void recordAttendance(void);
+void calculatePayroll(void);
+void generateReports(void);
+void configurePayrollRules(void);
 
 void viewOwnProfile(int employeeId);
 void viewPayslip(int employeeId);
 void viewSalaryHistory(int employeeId);
 
+int main()
+{
 
-
-
-int main() {
-    
     loadAll();
     mainMenu();
     saveAll();
-    
-
-
-
-
 
     return 0;
 }
 
-
-void mainMenu(void) {
+void mainMenu(void)
+{
     int choice = 0;
     int loggedInId = -1;
     while (choice != 4)
@@ -140,17 +125,18 @@ void mainMenu(void) {
 
         switch (choice)
         {
-         case 1:
-            if(adminLogin() ==1){
+        case 1:
+            if (adminLogin() == 1)
+            {
                 adminMenu();
             }
             break;
 
-            case 2: 
+        case 2:
             userRegistration();
             break;
 
-            case 3:
+        case 3:
             loggedInId = userLogin();
             if (loggedInId != -1)
             {
@@ -158,23 +144,19 @@ void mainMenu(void) {
             }
             break;
 
-            case 4:
+        case 4:
             printf("Exitting program.....\n");
             break;
 
-        
-         default:
-         printf("Invalid choice! Please try again.\n");
+        default:
+            printf("Invalid choice! Please try again.\n");
             break;
         }
-
     }
-    
 }
 
-
-
-int adminLogin(void){
+int adminLogin(void)
+{
     char username[30];
     char password[30];
     printf("Enter Your Username : ");
@@ -182,25 +164,26 @@ int adminLogin(void){
     printf("Enter Your Password : ");
     scanf("%29s", password);
 
-
-    if(strcmp(username, "admin") == 0 && strcmp(password, "admin123") == 0 ){
+    if (strcmp(username, "admin") == 0 && strcmp(password, "admin123") == 0)
+    {
         printf("Admin Logging in .......\n");
         printf("ACCESS GRANTED!!!\n");
         return 1;
-
-    }else{
+    }
+    else
+    {
         printf("Invalid login Credentials!!!\n");
         printf("ACCESS DENIED!!!\n");
         return 0;
     }
-
-
 }
 
-void adminMenu(void){
+void adminMenu(void)
+{
     int choice = 0;
 
-    while(choice !=10){
+    while (choice != 10)
+    {
         printf("\n+--------------------------------------+\n");
         printf("|            ADMIN DASHBOARD           |\n");
         printf("+--------------------------------------+\n");
@@ -218,247 +201,270 @@ void adminMenu(void){
         printf("Enter choice: ");
         scanf("%d", &choice);
 
-        switch (choice) {
-            case 1: 
-                addEmployee(); 
-                break;
-            case 2: 
-                viewEmployees(); 
-                break;
-            case 3: 
-                searchEmployee(); 
-                break;
-            case 4: 
-                updateEmployee(); 
-                break;
-            case 5: 
-                deleteEmployee(); 
-                break;
-            case 6: 
-                recordAttendance(); 
-                break;
-            case 7: 
-                calculatePayroll(); 
-                break;
-            case 8: 
-                generateReports(); 
-                break;
-            case 9: 
-                configurePayrollRules(); 
-                break;
-            case 10: 
-                printf("Logging out...\n"); 
-                break;
-            default: 
-                printf("Invalid choice! Try again.\n"); 
-                break;
+        switch (choice)
+        {
+        case 1:
+            addEmployee();
+            break;
+        case 2:
+            viewEmployees();
+            break;
+        case 3:
+            searchEmployee();
+            break;
+        case 4:
+            updateEmployee();
+            break;
+        case 5:
+            deleteEmployee();
+            break;
+        case 6:
+            recordAttendance();
+            break;
+        case 7:
+            calculatePayroll();
+            break;
+        case 8:
+            generateReports();
+            break;
+        case 9:
+            configurePayrollRules();
+            break;
+        case 10:
+            printf("Logging out...\n");
+            break;
+        default:
+            printf("Invalid choice! Try again.\n");
+            break;
         }
-        
     }
-    
 }
 
-
-
-
-void loadAll(void) { 
+void loadAll(void)
+{
     FILE *fp;
     int tempCount = 0;
 
-
-
     fp = fopen(EMP_FILE, "rb");
-    if (fp == NULL) {
-        employeeCount =0;
+    if (fp == NULL)
+    {
+        employeeCount = 0;
     }
-    else{
-        if (fread(&tempCount, sizeof(int), 1, fp) == 1) {
-            if (tempCount >= 0 && tempCount <= MAX_EMPLOYEES) {
+    else
+    {
+        if (fread(&tempCount, sizeof(int), 1, fp) == 1)
+        {
+            if (tempCount >= 0 && tempCount <= MAX_EMPLOYEES)
+            {
                 employeeCount = fread(employees, sizeof(struct Employee), tempCount, fp);
-            } else {
+            }
+            else
+            {
                 employeeCount = 0;
             }
-        } else {
+        }
+        else
+        {
             employeeCount = 0;
         }
         fclose(fp);
     }
 
-
-
-
     fp = fopen(USER_FILE, "rb");
-    if (fp == NULL) {
+    if (fp == NULL)
+    {
         userCount = 0;
     }
-    else{
-        if (fread(&tempCount, sizeof(int), 1, fp) == 1) {
-            if (tempCount >= 0 && tempCount <= MAX_USERS) {
+    else
+    {
+        if (fread(&tempCount, sizeof(int), 1, fp) == 1)
+        {
+            if (tempCount >= 0 && tempCount <= MAX_USERS)
+            {
                 userCount = fread(users, sizeof(struct User), tempCount, fp);
-            } else {
+            }
+            else
+            {
                 userCount = 0;
             }
-        } else {
+        }
+        else
+        {
             userCount = 0;
         }
         fclose(fp);
     }
 
-
-
-
     fp = fopen(ATT_FILE, "rb");
-    if (fp == NULL) {
+    if (fp == NULL)
+    {
         attendanceCount = 0;
     }
-    else{
-        if (fread(&tempCount, sizeof(int), 1, fp) == 1) {
-            if (tempCount >= 0 && tempCount <= MAX_ATTENDANCE) {
+    else
+    {
+        if (fread(&tempCount, sizeof(int), 1, fp) == 1)
+        {
+            if (tempCount >= 0 && tempCount <= MAX_ATTENDANCE)
+            {
                 attendanceCount = fread(attendances, sizeof(struct Attendance), tempCount, fp);
-            } else {
+            }
+            else
+            {
                 attendanceCount = 0;
             }
-        } else {
+        }
+        else
+        {
             attendanceCount = 0;
         }
         fclose(fp);
     }
 
-
-
-
-
     fp = fopen(PAY_FILE, "rb");
-    if (fp == NULL) {
+    if (fp == NULL)
+    {
         payrollCount = 0;
     }
-    else{
-        if (fread(&tempCount, sizeof(int), 1, fp) == 1) {
-            if (tempCount >= 0 && tempCount <= MAX_PAYROLL) {
+    else
+    {
+        if (fread(&tempCount, sizeof(int), 1, fp) == 1)
+        {
+            if (tempCount >= 0 && tempCount <= MAX_PAYROLL)
+            {
                 payrollCount = fread(payrolls, sizeof(struct Payroll), tempCount, fp);
-            } else {
+            }
+            else
+            {
                 payrollCount = 0;
             }
-        } else {
+        }
+        else
+        {
             payrollCount = 0;
         }
         fclose(fp);
     }
 
-
     struct PayrollRules rules;
     fp = fopen(SETTINGS_FILE, "rb");
-    if(fp != NULL){
-        
-        if(fread(&rules, sizeof(struct PayrollRules), 1, fp) == 1){
+    if (fp != NULL)
+    {
+
+        if (fread(&rules, sizeof(struct PayrollRules), 1, fp) == 1)
+        {
             hraPercent = rules.hraPercent;
             daPercent = rules.daPercent;
             fixedDeduction = rules.fixedDeduction;
         }
         fclose(fp);
     }
-
-
 }
 
-
-
-
-void saveAll(void) { 
+void saveAll(void)
+{
     FILE *fp;
-    fp = fopen(EMP_FILE , "wb");
-    if(fp == NULL){
+    fp = fopen(EMP_FILE, "wb");
+    if (fp == NULL)
+    {
         printf("ERROR : Could not save employees.dat\n");
-    } 
-    else{
-        fwrite(&employeeCount, sizeof(int),1,fp);
-        if(employeeCount>0){
-           int written = fwrite(employees, sizeof(struct Employee),employeeCount,fp);
-           if(written != employeeCount){
-            printf("Warning!!! only %d of %d employees were saved. \n", written , employeeCount);
-           }
-        }
-        fclose(fp);
-    } 
-
-
-
-    fp = fopen(USER_FILE , "wb");
-    if(fp == NULL){
-        printf("ERROR : Could not save users.dat\n");
     }
-    else{
-        fwrite(&userCount,sizeof(int),1,fp);
-        if (userCount>0)
+    else
+    {
+        fwrite(&employeeCount, sizeof(int), 1, fp);
+        if (employeeCount > 0)
         {
-            int written = fwrite(users, sizeof(struct User),userCount , fp);
-            if (written != userCount){
-                printf("Warning!!! only %d of %d users were saved. \n", written , userCount);
+            int written = fwrite(employees, sizeof(struct Employee), employeeCount, fp);
+            if (written != employeeCount)
+            {
+                printf("Warning!!! only %d of %d employees were saved. \n", written, employeeCount);
             }
         }
         fclose(fp);
     }
 
+    fp = fopen(USER_FILE, "wb");
+    if (fp == NULL)
+    {
+        printf("ERROR : Could not save users.dat\n");
+    }
+    else
+    {
+        fwrite(&userCount, sizeof(int), 1, fp);
+        if (userCount > 0)
+        {
+            int written = fwrite(users, sizeof(struct User), userCount, fp);
+            if (written != userCount)
+            {
+                printf("Warning!!! only %d of %d users were saved. \n", written, userCount);
+            }
+        }
+        fclose(fp);
+    }
 
-
-
-
-        fp = fopen(ATT_FILE, "wb");
-    if (fp == NULL) {
+    fp = fopen(ATT_FILE, "wb");
+    if (fp == NULL)
+    {
         printf("Error: Could not save attendance.dat\n");
-    } else {
+    }
+    else
+    {
         fwrite(&attendanceCount, sizeof(int), 1, fp);
-        if (attendanceCount > 0) {
-            if (fwrite(attendances, sizeof(struct Attendance), attendanceCount, fp) != (size_t)attendanceCount) {
+        if (attendanceCount > 0)
+        {
+            if (fwrite(attendances, sizeof(struct Attendance), attendanceCount, fp) != (size_t)attendanceCount)
+            {
                 printf("Warning: Could not write all attendance records.\n");
             }
         }
         fclose(fp);
     }
 
-
-
-
-        fp = fopen(PAY_FILE, "wb");
-    if (fp == NULL) {
+    fp = fopen(PAY_FILE, "wb");
+    if (fp == NULL)
+    {
         printf("Error: Could not save payroll.dat\n");
-    } else {
+    }
+    else
+    {
         fwrite(&payrollCount, sizeof(int), 1, fp);
-        if (payrollCount > 0) {
-            if (fwrite(payrolls, sizeof(struct Payroll), payrollCount, fp) != (size_t)payrollCount) {
+        if (payrollCount > 0)
+        {
+            if (fwrite(payrolls, sizeof(struct Payroll), payrollCount, fp) != (size_t)payrollCount)
+            {
                 printf("Warning: Could not write all payroll records.\n");
             }
         }
         fclose(fp);
     }
 
-
-
     struct PayrollRules rules;
     rules.hraPercent = hraPercent;
     rules.daPercent = daPercent;
     rules.fixedDeduction = fixedDeduction;
-    fp = fopen(SETTINGS_FILE , "wb");
-    if(fp == NULL){
+    fp = fopen(SETTINGS_FILE, "wb");
+    if (fp == NULL)
+    {
         printf("ERROR : Could not save settings.dat\n");
-    }else{
-        if(fwrite(&rules,sizeof(struct PayrollRules),1,fp) != 1){
+    }
+    else
+    {
+        if (fwrite(&rules, sizeof(struct PayrollRules), 1, fp) != 1)
+        {
             printf("WARNING : could not save payroll rules.\n");
         }
-    
+
         fclose(fp);
     }
-
 }
 
-
-
-void addEmployee(void) {
+void addEmployee(void)
+{
     struct Employee temp;
     int i;
     int deptChoice;
 
-    if (employeeCount >= MAX_EMPLOYEES) {
+    if (employeeCount >= MAX_EMPLOYEES)
+    {
         printf("Error: Employee list is full!\n");
         return;
     }
@@ -467,13 +473,16 @@ void addEmployee(void) {
     printf("Enter Employee ID: ");
     scanf("%d", &temp.employeeId);
 
-    if (temp.employeeId <= 0) {
+    if (temp.employeeId <= 0)
+    {
         printf("Error: Employee ID must be a positive number!\n");
         return;
     }
 
-    for (i = 0; i < employeeCount; i++) {
-        if (employees[i].employeeId == temp.employeeId) {
+    for (i = 0; i < employeeCount; i++)
+    {
+        if (employees[i].employeeId == temp.employeeId)
+        {
             printf("Error: Employee ID %d already exists!\n", temp.employeeId);
             return;
         }
@@ -492,25 +501,27 @@ void addEmployee(void) {
     printf("Enter choice: ");
     scanf("%d", &deptChoice);
 
-    switch (deptChoice) {
-        case 1:
-            strcpy(temp.department, "HR");
-            break;
-        case 2:
-            strcpy(temp.department, "IT");
-            break;
-        case 3:
-            strcpy(temp.department, "Accounts");
-            break;
-        default:
-            printf("Error: Invalid department choice! Employee not added.\n");
-            return;
+    switch (deptChoice)
+    {
+    case 1:
+        strcpy(temp.department, "HR");
+        break;
+    case 2:
+        strcpy(temp.department, "IT");
+        break;
+    case 3:
+        strcpy(temp.department, "Accounts");
+        break;
+    default:
+        printf("Error: Invalid department choice! Employee not added.\n");
+        return;
     }
 
     printf("Enter Monthly Basic Salary: ");
     scanf("%f", &temp.basicSalary);
 
-    if (temp.basicSalary <= 0) {
+    if (temp.basicSalary <= 0)
+    {
         printf("Error: Basic salary must be greater than 0!\n");
         return;
     }
@@ -523,11 +534,13 @@ void addEmployee(void) {
     printf("Employee %s (ID: %d) added successfully!\n", temp.name, temp.employeeId);
 }
 
-void viewEmployees(void) {
+void viewEmployees(void)
+{
     int i;
     int activeFound = 0;
 
-    if (employeeCount == 0) {
+    if (employeeCount == 0)
+    {
         printf("\nNo employee records found.\n");
         return;
     }
@@ -535,8 +548,10 @@ void viewEmployees(void) {
     printf("\n+--------------------------------------+\n");
     printf("|          ACTIVE EMPLOYEE LIST        |\n");
     printf("+--------------------------------------+\n");
-    for (i = 0; i < employeeCount; i++) {
-        if (employees[i].active == 1) {
+    for (i = 0; i < employeeCount; i++)
+    {
+        if (employees[i].active == 1)
+        {
             printf("|  Employee ID : %-21d |\n", employees[i].employeeId);
             printf("|  Name        : %-21s |\n", employees[i].name);
             printf("|  Designation : %-21s |\n", employees[i].designation);
@@ -547,18 +562,20 @@ void viewEmployees(void) {
         }
     }
 
-    if (activeFound == 0) {
+    if (activeFound == 0)
+    {
         printf("No active employees to display.\n");
     }
-  
 }
 
-void searchEmployee(void) {
+void searchEmployee(void)
+{
     int searchId;
     int i;
     int found = 0;
 
-    if (employeeCount == 0) {
+    if (employeeCount == 0)
+    {
         printf("\nNo employee records found.\n");
         return;
     }
@@ -566,8 +583,10 @@ void searchEmployee(void) {
     printf("\nEnter Employee ID to search: ");
     scanf("%d", &searchId);
 
-    for (i = 0; i < employeeCount; i++) {
-        if (employees[i].employeeId == searchId && employees[i].active == 1) {
+    for (i = 0; i < employeeCount; i++)
+    {
+        if (employees[i].employeeId == searchId && employees[i].active == 1)
+        {
             printf("\n=== EMPLOYEE DETAILS ===\n");
             printf("Employee ID   : %d\n", employees[i].employeeId);
             printf("Name          : %s\n", employees[i].name);
@@ -580,12 +599,14 @@ void searchEmployee(void) {
         }
     }
 
-    if (found == 0) {
+    if (found == 0)
+    {
         printf("Active employee with ID %d not found.\n", searchId);
     }
 }
 
-void updateEmployee(void) {
+void updateEmployee(void)
+{
     int searchId;
     int i;
     int idx = -1;
@@ -594,7 +615,8 @@ void updateEmployee(void) {
     float newSalary;
     int updated = 0;
 
-    if (employeeCount == 0) {
+    if (employeeCount == 0)
+    {
         printf("\nNo employee records found.\n");
         return;
     }
@@ -602,14 +624,17 @@ void updateEmployee(void) {
     printf("\nEnter Employee ID to update: ");
     scanf("%d", &searchId);
 
-    for (i = 0; i < employeeCount; i++) {
-        if (employees[i].employeeId == searchId && employees[i].active == 1) {
+    for (i = 0; i < employeeCount; i++)
+    {
+        if (employees[i].employeeId == searchId && employees[i].active == 1)
+        {
             idx = i;
             break;
         }
     }
 
-    if (idx == -1) {
+    if (idx == -1)
+    {
         printf("Active employee with ID %d not found.\n", searchId);
         return;
     }
@@ -623,64 +648,78 @@ void updateEmployee(void) {
     printf("Enter choice: ");
     scanf("%d", &choice);
 
-    switch (choice) {
-        case 1:
-            printf("Enter new Name (single word): ");
-            scanf("%49s", employees[idx].name);
+    switch (choice)
+    {
+    case 1:
+        printf("Enter new Name (single word): ");
+        scanf("%49s", employees[idx].name);
+        updated = 1;
+        break;
+    case 2:
+        printf("Enter new Designation (single word): ");
+        scanf("%29s", employees[idx].designation);
+        updated = 1;
+        break;
+    case 3:
+        printf("Select new Department (1. HR, 2. IT, 3. Accounts): ");
+        scanf("%d", &deptChoice);
+        if (deptChoice == 1)
+        {
+            strcpy(employees[idx].department, "HR");
             updated = 1;
-            break;
-        case 2:
-            printf("Enter new Designation (single word): ");
-            scanf("%29s", employees[idx].designation);
+        }
+        else if (deptChoice == 2)
+        {
+            strcpy(employees[idx].department, "IT");
             updated = 1;
-            break;
-        case 3:
-            printf("Select new Department (1. HR, 2. IT, 3. Accounts): ");
-            scanf("%d", &deptChoice);
-            if (deptChoice == 1) {
-                strcpy(employees[idx].department, "HR");
-                updated = 1;
-            } else if (deptChoice == 2) {
-                strcpy(employees[idx].department, "IT");
-                updated = 1;
-            } else if (deptChoice == 3) {
-                strcpy(employees[idx].department, "Accounts");
-                updated = 1;
-            } else {
-                printf("Invalid department choice! Update cancelled.\n");
-            }
-            break;
-        case 4:
-            printf("Enter new Monthly Basic Salary: ");
-            scanf("%f", &newSalary);
-            if (newSalary > 0) {
-                employees[idx].basicSalary = newSalary;
-                updated = 1;
-            } else {
-                printf("Error: Salary must be greater than 0! Update cancelled.\n");
-            }
-            break;
-        case 5:
-            printf("Update cancelled.\n");
-            break;
-        default:
-            printf("Invalid choice!\n");
-            break;
+        }
+        else if (deptChoice == 3)
+        {
+            strcpy(employees[idx].department, "Accounts");
+            updated = 1;
+        }
+        else
+        {
+            printf("Invalid department choice! Update cancelled.\n");
+        }
+        break;
+    case 4:
+        printf("Enter new Monthly Basic Salary: ");
+        scanf("%f", &newSalary);
+        if (newSalary > 0)
+        {
+            employees[idx].basicSalary = newSalary;
+            updated = 1;
+        }
+        else
+        {
+            printf("Error: Salary must be greater than 0! Update cancelled.\n");
+        }
+        break;
+    case 5:
+        printf("Update cancelled.\n");
+        break;
+    default:
+        printf("Invalid choice!\n");
+        break;
     }
 
-    if (updated == 1) {
+    if (updated == 1)
+    {
         saveAll();
         printf("Employee ID %d updated successfully!\n", searchId);
     }
 }
 
-void deleteEmployee(void) {
+void deleteEmployee(void)
+{
     int searchId;
     int i;
     int idx = -1;
     int confirm;
 
-    if (employeeCount == 0) {
+    if (employeeCount == 0)
+    {
         printf("\nNo employee records found.\n");
         return;
     }
@@ -688,14 +727,17 @@ void deleteEmployee(void) {
     printf("\nEnter Employee ID to delete: ");
     scanf("%d", &searchId);
 
-    for (i = 0; i < employeeCount; i++) {
-        if (employees[i].employeeId == searchId && employees[i].active == 1) {
+    for (i = 0; i < employeeCount; i++)
+    {
+        if (employees[i].employeeId == searchId && employees[i].active == 1)
+        {
             idx = i;
             break;
         }
     }
 
-    if (idx == -1) {
+    if (idx == -1)
+    {
         printf("Active employee with ID %d not found.\n", searchId);
         return;
     }
@@ -704,48 +746,64 @@ void deleteEmployee(void) {
            employees[idx].name, employees[idx].employeeId);
     scanf("%d", &confirm);
 
-    if (confirm == 1) {
+    if (confirm == 1)
+    {
         employees[idx].active = 0;
         saveAll();
         printf("Employee ID %d marked as inactive (deleted).\n", searchId);
-    } else {
+    }
+    else
+    {
         printf("Deletion cancelled.\n");
     }
 }
 
-
-
-
-
-void userRegistration(void) {
+void userRegistration(void)
+{
     int empId;
     int i;
     int empFound = 0;
-    if (userCount >= MAX_USERS) {
+    char typedName[50];
+    if (userCount >= MAX_USERS)
+    {
         printf("User storage is full.\n");
         return;
     }
     printf("Enter Employee ID to register: ");
     scanf("%d", &empId);
 
-    for (i = 0; i < employeeCount; i++) {
-        if (employees[i].employeeId == empId && employees[i].active == 1) {
+    for (i = 0; i < employeeCount; i++)
+    {
+        if (employees[i].employeeId == empId && employees[i].active == 1)
+        {
             empFound = 1;
             break;
         }
     }
 
-    if (empFound == 0) {
+    if (empFound == 0)
+    {
         printf("Active Employee ID not found. Ask Admin to add you first.\n");
         return;
     }
-    for (i = 0; i < userCount; i++) {
-        if (users[i].employeeId == empId) {
+
+    printf("Enter your name as the admin entered it: ");
+    scanf("%49s", typedName);
+    if (strcmp(employees[i].name, typedName) != 0)
+    {
+        printf("Name does not match.\n");
+        return;
+    }
+
+    for (i = 0; i < userCount; i++)
+    {
+        if (users[i].employeeId == empId)
+        {
             printf("Already registered! Please login.\n");
             return;
         }
     }
-        users[userCount].employeeId = empId;
+    users[userCount].employeeId = empId;
 
     printf("Enter password (single word): ");
     scanf("%29s", users[userCount].password);
@@ -756,15 +814,14 @@ void userRegistration(void) {
     printf("Registration successful! You can now login.\n");
 }
 
-
-
-
-int userLogin(void) {
+int userLogin(void)
+{
     int empId;
     char password[30];
     int i;
     int j;
-    if (userCount == 0) {
+    if (userCount == 0)
+    {
         printf("No registered users yet.\n");
         return -1;
     }
@@ -773,12 +830,15 @@ int userLogin(void) {
 
     printf("Enter Password: ");
     scanf("%29s", password);
-    for (i = 0; i < userCount; i++) {
-        if (users[i].employeeId == empId && strcmp(users[i].password, password) == 0) {
+    for (i = 0; i < userCount; i++)
+    {
+        if (users[i].employeeId == empId && strcmp(users[i].password, password) == 0)
+        {
 
-            
-            for (j = 0; j < employeeCount; j++) {
-                if (employees[j].employeeId == empId && employees[j].active == 1) {
+            for (j = 0; j < employeeCount; j++)
+            {
+                if (employees[j].employeeId == empId && employees[j].active == 1)
+                {
                     printf("Login successful! Welcome, %s!\n", employees[j].name);
                     return empId;
                 }
@@ -789,84 +849,90 @@ int userLogin(void) {
         }
     }
 
-  printf("Invalid Employee ID or Password!\n");
-  return -1; 
-
+    printf("Invalid Employee ID or Password!\n");
+    return -1;
 }
 
-
-
-
-void recordAttendance(void) {  
+void recordAttendance(void)
+{
     int empId;
     int month;
     int year;
     int days;
     int i;
     int empFound = 0;
-    if (employeeCount == 0) {
+    if (employeeCount == 0)
+    {
         printf("No employees exist yet.\n");
         return;
     }
     printf("Enter Employee ID: ");
     scanf("%d", &empId);
-    for (i = 0; i < employeeCount; i++) {
-        if (employees[i].employeeId == empId && employees[i].active == 1) {
+    for (i = 0; i < employeeCount; i++)
+    {
+        if (employees[i].employeeId == empId && employees[i].active == 1)
+        {
             empFound = 1;
             break;
         }
     }
-    if (empFound == 0) {
+    if (empFound == 0)
+    {
         printf("Active employee not found.\n");
         return;
     }
     printf("Enter Month (1-12): ");
     scanf("%d", &month);
-    if (month < 1 || month > 12) {
+    if (month < 1 || month > 12)
+    {
         printf("Invalid month!\n");
         return;
     }
     printf("Enter Year (2000-2100): ");
     scanf("%d", &year);
-    if (year < 2000 || year > 2100) {
+    if (year < 2000 || year > 2100)
+    {
         printf("Invalid year!\n");
         return;
     }
-    
+
     printf("Enter Days Present (0-30): ");
     scanf("%d", &days);
-    if (days < 0 || days > 30) {
+    if (days < 0 || days > 30)
+    {
         printf("Invalid days! Must be between 0 and 30.\n");
         return;
     }
-    for (i = 0; i < attendanceCount; i++) {
+    for (i = 0; i < attendanceCount; i++)
+    {
         if (attendances[i].employeeId == empId &&
             attendances[i].month == month &&
-            attendances[i].year == year) {
-                attendances[i].daysPresent = days;
-                saveAll();
-                printf("Existing attendance updated!\n");
-                return;
-            }
-        }
-        
-        if (attendanceCount >= MAX_ATTENDANCE) {
-            printf("Attendance storage is full.\n");
+            attendances[i].year == year)
+        {
+            attendances[i].daysPresent = days;
+            saveAll();
+            printf("Existing attendance updated!\n");
             return;
         }
-        attendances[attendanceCount].employeeId = empId;
-        attendances[attendanceCount].month = month;
-        attendances[attendanceCount].year = year;
-        attendances[attendanceCount].daysPresent = days;
-        
-        attendanceCount++;
-        saveAll();
-        printf("Attendance recorded successfully!\n");
-        
-        
     }
-    
-void viewOwnAttendance(int employeeId) {
+
+    if (attendanceCount >= MAX_ATTENDANCE)
+    {
+        printf("Attendance storage is full.\n");
+        return;
+    }
+    attendances[attendanceCount].employeeId = empId;
+    attendances[attendanceCount].month = month;
+    attendances[attendanceCount].year = year;
+    attendances[attendanceCount].daysPresent = days;
+
+    attendanceCount++;
+    saveAll();
+    printf("Attendance recorded successfully!\n");
+}
+
+void viewOwnAttendance(int employeeId)
+{
     int i;
     int found = 0;
     float percent;
@@ -875,8 +941,10 @@ void viewOwnAttendance(int employeeId) {
     printf("      MY ATTENDANCE (ID: %d)\n", employeeId);
     printf("========================================\n");
 
-    for (i = 0; i < attendanceCount; i++) {
-        if (attendances[i].employeeId == employeeId) {
+    for (i = 0; i < attendanceCount; i++)
+    {
+        if (attendances[i].employeeId == employeeId)
+        {
             percent = (attendances[i].daysPresent / 30.0) * 100.0;
 
             printf("Month        : %d\n", attendances[i].month);
@@ -889,16 +957,19 @@ void viewOwnAttendance(int employeeId) {
         }
     }
 
-    if (found == 0) {
+    if (found == 0)
+    {
         printf("No attendance records found yet.\n");
         printf("========================================\n");
     }
 }
-        
-void userMenu(int employeeId) {
+
+void userMenu(int employeeId)
+{
     int choice = 0;
 
-    while (choice != 5) {
+    while (choice != 5)
+    {
         printf("\n+--------------------------------------+\n");
         printf("|      EMPLOYEE DASHBOARD (ID: %-4d)   |\n", employeeId);
         printf("+--------------------------------------+\n");
@@ -911,33 +982,32 @@ void userMenu(int employeeId) {
         printf("Enter choice: ");
         scanf("%d", &choice);
 
-        switch (choice) {
-            case 1:
-                viewOwnProfile(employeeId);
-                break;
-            case 2:
-                viewOwnAttendance(employeeId);
-                break;
-            case 3:
-                viewPayslip(employeeId);
-                break;
-            case 4:
-                viewSalaryHistory(employeeId);
-                break;
-            case 5:
-                printf("Logging out...\n");
-                break;
-            default:
-                printf("Invalid choice! Try again.\n");
-                break;
+        switch (choice)
+        {
+        case 1:
+            viewOwnProfile(employeeId);
+            break;
+        case 2:
+            viewOwnAttendance(employeeId);
+            break;
+        case 3:
+            viewPayslip(employeeId);
+            break;
+        case 4:
+            viewSalaryHistory(employeeId);
+            break;
+        case 5:
+            printf("Logging out...\n");
+            break;
+        default:
+            printf("Invalid choice! Try again.\n");
+            break;
         }
     }
-}        
-        
-        
-        
-        
-void calculatePayroll(void) {
+}
+
+void calculatePayroll(void)
+{
     int i, j, k;
     int month, year;
     int daysPresent;
@@ -953,61 +1023,78 @@ void calculatePayroll(void) {
     printf("Enter Year: ");
     scanf("%d", &year);
 
-    if (month < 1 || month > 12 || year < 2000 || year > 2100) {
+    if (month < 1 || month > 12 || year < 2000 || year > 2100)
+    {
         printf("\nInvalid Month!\n");
         return;
     }
 
-    for (i = 0; i < employeeCount; i++) {
-        if (employees[i].active == 1) {
+    for (i = 0; i < employeeCount; i++)
+    {
+        if (employees[i].active == 1)
+        {
             attendanceFound = 0;
             daysPresent = 0;
 
-            for (j = 0; j < attendanceCount; j++) {
+            for (j = 0; j < attendanceCount; j++)
+            {
                 if (attendances[j].employeeId == employees[i].employeeId &&
                     attendances[j].month == month &&
-                    attendances[j].year == year) {
+                    attendances[j].year == year)
+                {
                     daysPresent = attendances[j].daysPresent;
                     attendanceFound = 1;
                     break;
                 }
             }
 
-            if (attendanceFound == 1) {
+            if (attendanceFound == 1)
+            {
                 earnedBasic = (employees[i].basicSalary / 30.0) * daysPresent;
                 hra = (hraPercent / 100.0) * earnedBasic;
                 da = (daPercent / 100.0) * earnedBasic;
                 grossSalary = earnedBasic + hra + da;
-                if (grossSalary == 0) {
+                if (grossSalary == 0)
+                {
                     deduction = 0;
-                } else {
+                }
+                else
+                {
                     deduction = fixedDeduction;
                 }
                 netSalary = grossSalary - deduction;
-                if (netSalary < 0) {
+                if (netSalary < 0)
+                {
                     netSalary = 0;
                 }
 
                 payrollIndex = -1;
-                for (k = 0; k < payrollCount; k++) {
+                for (k = 0; k < payrollCount; k++)
+                {
                     if (payrolls[k].employeeId == employees[i].employeeId &&
                         payrolls[k].month == month &&
-                        payrolls[k].year == year) {
+                        payrolls[k].year == year)
+                    {
                         payrollIndex = k;
                         break;
                     }
                 }
 
-                if (payrollIndex == -1) {
-                    if (payrollCount < MAX_PAYROLL) {
+                if (payrollIndex == -1)
+                {
+                    if (payrollCount < MAX_PAYROLL)
+                    {
                         payrollIndex = payrollCount;
                         payrollCount++;
-                    } else {
+                    }
+                    else
+                    {
                         printf("\nPayroll Array is Full!\n");
                     }
                 }
 
-                if (payrollIndex != -1) {
+                if (payrollIndex != -1)
+                {
                     payrolls[payrollIndex].employeeId = employees[i].employeeId;
                     payrolls[payrollIndex].month = month;
                     payrolls[payrollIndex].year = year;
@@ -1020,21 +1107,27 @@ void calculatePayroll(void) {
                     changed = 1;
                     printf("\nPayroll Calculated for Employee ID: %d\n", employees[i].employeeId);
                 }
-            } else {
+            }
+            else
+            {
                 printf("\nAttendance Not Found for Employee ID: %d\n", employees[i].employeeId);
             }
         }
     }
 
-    if (changed == 1) {
+    if (changed == 1)
+    {
         saveAll();
         printf("\nPayroll Saved Successfully!\n");
-    } else {
+    }
+    else
+    {
         printf("\nNo Payroll Records Updated.\n");
     }
 }
-        
-void generateReports(void) {
+
+void generateReports(void)
+{
     int i, j;
     int month, year;
     int totalEmployees = 0;
@@ -1050,31 +1143,41 @@ void generateReports(void) {
     printf("Enter Year: ");
     scanf("%d", &year);
 
-    if (month < 1 || month > 12 || year < 2000 || year > 2100) {
+    if (month < 1 || month > 12 || year < 2000 || year > 2100)
+    {
         printf("\nInvalid Month or Year!\n");
         return;
     }
 
-    for (i = 0; i < payrollCount; i++) {
-        if (payrolls[i].month == month && payrolls[i].year == year) {
-            for (j = 0; j < employeeCount; j++) {
-                if (employees[j].employeeId == payrolls[i].employeeId) {
+    for (i = 0; i < payrollCount; i++)
+    {
+        if (payrolls[i].month == month && payrolls[i].year == year)
+        {
+            for (j = 0; j < employeeCount; j++)
+            {
+                if (employees[j].employeeId == payrolls[i].employeeId)
+                {
                     totalEmployees++;
                     totalGross = totalGross + payrolls[i].grossSalary;
                     totalDeduction = totalDeduction + payrolls[i].deduction;
                     totalNet = totalNet + payrolls[i].netSalary;
 
-                    if (strcmp(employees[j].department, "HR") == 0) {
+                    if (strcmp(employees[j].department, "HR") == 0)
+                    {
                         hrCount++;
                         hrGross = hrGross + payrolls[i].grossSalary;
                         hrDeduction = hrDeduction + payrolls[i].deduction;
                         hrNet = hrNet + payrolls[i].netSalary;
-                    } else if (strcmp(employees[j].department, "IT") == 0) {
+                    }
+                    else if (strcmp(employees[j].department, "IT") == 0)
+                    {
                         itCount++;
                         itGross = itGross + payrolls[i].grossSalary;
                         itDeduction = itDeduction + payrolls[i].deduction;
                         itNet = itNet + payrolls[i].netSalary;
-                    } else if (strcmp(employees[j].department, "Accounts") == 0) {
+                    }
+                    else if (strcmp(employees[j].department, "Accounts") == 0)
+                    {
                         accCount++;
                         accGross = accGross + payrolls[i].grossSalary;
                         accDeduction = accDeduction + payrolls[i].deduction;
@@ -1086,7 +1189,8 @@ void generateReports(void) {
         }
     }
 
-    if (totalEmployees == 0) {
+    if (totalEmployees == 0)
+    {
         printf("\nNo payroll records found for %02d/%d.\n", month, year);
         return;
     }
@@ -1118,8 +1222,9 @@ void generateReports(void) {
     printf("Net Salary   : %.2f\n", accNet);
     printf("============================================\n");
 }
-        
-void configurePayrollRules(void) {
+
+void configurePayrollRules(void)
+{
     float newHra, newDa, newDeduction;
 
     printf("\n===== Configure Payroll Rules =====\n");
@@ -1134,9 +1239,12 @@ void configurePayrollRules(void) {
     printf("Enter NEW Fixed Deduction: ");
     scanf("%f", &newDeduction);
 
-    if (newHra < 0 || newHra > 100 || newDa < 0 || newDa > 100 || newDeduction < 0) {
+    if (newHra < 0 || newHra > 100 || newDa < 0 || newDa > 100 || newDeduction < 0)
+    {
         printf("\nError! Values are out of range.\n");
-    } else {
+    }
+    else
+    {
         hraPercent = newHra;
         daPercent = newDa;
         fixedDeduction = newDeduction;
@@ -1145,11 +1253,14 @@ void configurePayrollRules(void) {
     }
 }
 
-void viewOwnProfile(int employeeId) {
+void viewOwnProfile(int employeeId)
+{
     int i;
 
-    for (i = 0; i < employeeCount; i++) {
-        if (employees[i].employeeId == employeeId && employees[i].active == 1) {
+    for (i = 0; i < employeeCount; i++)
+    {
+        if (employees[i].employeeId == employeeId && employees[i].active == 1)
+        {
             printf("\n===== MY PROFILE =====\n");
             printf("Employee ID  : %d\n", employees[i].employeeId);
             printf("Name         : %s\n", employees[i].name);
@@ -1164,8 +1275,8 @@ void viewOwnProfile(int employeeId) {
     printf("Employee Profile Not Found!\n");
 }
 
-
-void viewPayslip(int employeeId) {
+void viewPayslip(int employeeId)
+{
     int i, j;
     int month, year;
     int found = 0;
@@ -1176,12 +1287,16 @@ void viewPayslip(int employeeId) {
     printf("Enter Year: ");
     scanf("%d", &year);
 
-    for (i = 0; i < payrollCount; i++) {
+    for (i = 0; i < payrollCount; i++)
+    {
         if (payrolls[i].employeeId == employeeId &&
             payrolls[i].month == month &&
-            payrolls[i].year == year) {
-            for (j = 0; j < employeeCount; j++) {
-                if (employees[j].employeeId == employeeId) {
+            payrolls[i].year == year)
+        {
+            for (j = 0; j < employeeCount; j++)
+            {
+                if (employees[j].employeeId == employeeId)
+                {
                     printf("\n========== EMPLOYEE PAYSLIP ==========\n");
                     printf("Employee ID  : %d\n", employeeId);
                     printf("Name         : %s\n", employees[j].name);
@@ -1207,20 +1322,24 @@ void viewPayslip(int employeeId) {
         }
     }
 
-    if (found == 0) {
+    if (found == 0)
+    {
         printf("\nPayslip Not Found!\n");
     }
 }
 
-void viewSalaryHistory(int employeeId) {
+void viewSalaryHistory(int employeeId)
+{
     int i;
     int found = 0;
 
     printf("\n===== Salary History =====\n");
     printf("Employee ID: %d\n", employeeId);
 
-    for (i = 0; i < payrollCount; i++) {
-        if (payrolls[i].employeeId == employeeId) {
+    for (i = 0; i < payrollCount; i++)
+    {
+        if (payrolls[i].employeeId == employeeId)
+        {
             printf("--------------------------------------\n");
             printf("Month        : %d\n", payrolls[i].month);
             printf("Year         : %d\n", payrolls[i].year);
@@ -1234,36 +1353,8 @@ void viewSalaryHistory(int employeeId) {
         }
     }
 
-    if (found == 0) {
+    if (found == 0)
+    {
         printf("\nNo Salary History Found for this employee.\n");
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
